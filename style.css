@@ -1,0 +1,239 @@
+/* FocusLab Zen Workspace - Custom Styles */
+
+:root {
+  --primary-color: #4cd7f6;
+  --accent-hue: 190;
+  --bg-color: #0a0f1e;
+}
+
+body {
+  background-color: var(--bg-color, #0a0f1e);
+  color: #dee1f7;
+  font-family: 'Hanken Grotesk', sans-serif;
+  overflow: hidden;
+  margin: 0;
+  transition: background-color 0.5s ease;
+}
+
+/* Atmospheric Glow Background Layer */
+.atmospheric-glow {
+  background: radial-gradient(circle at 50% 50%, hsla(var(--accent-hue), 80%, 20%, 0.35) 0%, rgba(10, 15, 30, 0) 70%);
+  transition: background 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.atmospheric-glow.rest-mode {
+  background: radial-gradient(circle at 50% 50%, rgba(34, 197, 94, 0.25) 0%, rgba(10, 15, 30, 0) 70%) !important;
+}
+
+/* Clock Text Glow */
+.clock-glow {
+  text-shadow: 0 0 35px var(--primary-color), 0 0 70px rgba(76, 215, 246, 0.25);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Glassmorphism Card Style */
+.glass-card {
+  background: rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Dynamic Light Mode High-Contrast Rules */
+html.light-theme body {
+  color: #0f172a;
+}
+
+html.light-theme .text-on-surface {
+  color: #0f172a !important;
+}
+
+html.light-theme .text-on-surface-variant {
+  color: #334155 !important;
+}
+
+/* Glass Cards & Buttons in Light Mode */
+html.light-theme .glass-card {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04) !important;
+  color: #0f172a !important;
+}
+
+html.light-theme .glass-card:hover {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-color: rgba(15, 23, 42, 0.28) !important;
+  box-shadow: 0 6px 20px -3px rgba(15, 23, 42, 0.12) !important;
+}
+
+/* Button & Accent Text Contrast in Light Mode */
+html.light-theme .text-primary {
+  color: #0f172a !important;
+  font-weight: 700;
+}
+
+html.light-theme button {
+  color: #0f172a !important;
+}
+
+html.light-theme button .text-primary {
+  color: #0284c7 !important; /* Rich deep cyan for icons in light mode */
+}
+
+/* Containers, Modals, Popovers & Sidebar in Light Mode */
+html.light-theme .bg-surface-container,
+html.light-theme .bg-surface-container-low,
+html.light-theme .bg-surface-container-high,
+html.light-theme #color-picker-container,
+html.light-theme #audio-widget,
+html.light-theme #sidebar,
+html.light-theme #methods-modal > div,
+html.light-theme #customizer-modal > div {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(15, 23, 42, 0.15) !important;
+  box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.15) !important;
+  color: #0f172a !important;
+}
+
+html.light-theme #digital-clock {
+  color: #0f172a !important;
+  text-shadow: 0 4px 20px rgba(15, 23, 42, 0.15) !important;
+}
+
+html.light-theme #timer-display {
+  color: #0f172a !important;
+  text-shadow: 0 4px 20px rgba(15, 23, 42, 0.15) !important;
+}
+
+html.light-theme #digital-date,
+html.light-theme #main-description {
+  color: #334155 !important;
+  font-weight: 600;
+}
+
+html.light-theme input,
+html.light-theme textarea {
+  background-color: rgba(241, 245, 249, 0.9) !important;
+  border: 1px solid rgba(15, 23, 42, 0.2) !important;
+  color: #0f172a !important;
+}
+
+html.light-theme input::placeholder,
+html.light-theme textarea::placeholder {
+  color: #64748b !important;
+}
+
+
+/* LED Pulse Animation for Brand Header */
+.led-pulse {
+  animation: pulse-glow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1);
+    text-shadow: 0 0 15px var(--primary-color);
+  }
+  50% {
+    opacity: 0.85;
+    filter: brightness(1.25);
+    text-shadow: 0 0 25px var(--primary-color), 0 0 40px var(--primary-color);
+  }
+}
+
+/* Sidebar Smooth Drawer Transition */
+.sidebar-transition {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* HSL Color Wheel Picker Elements */
+#color-picker-container {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: bottom left;
+}
+
+.hue-wheel {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red);
+  cursor: crosshair;
+  position: relative;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+}
+
+.hue-wheel::after {
+  content: '';
+  position: absolute;
+  inset: 22px;
+  background: #1a1f2f;
+  border-radius: 50%;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.6);
+}
+
+.hue-handle {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid white;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  margin-top: -7px;
+  margin-left: -7px;
+  z-index: 10;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+/* Method Selection Cards */
+.method-card {
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.method-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* Custom Scrollbar */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 5px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color);
+}
+
+/* Fade In Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Checkbox Animation */
+input[type="checkbox"]:checked + div span {
+  opacity: 1;
+}
+
+/* Input Chrome Removal for Number Inputs */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
